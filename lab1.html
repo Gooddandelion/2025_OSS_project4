@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOM 실습 예제 1</title>
+
+    <style>
+
+        body{
+            display: flex;
+            flex-direction: column;        
+            justify-content: space-between;
+            align-items:center;
+
+        }
+
+        .board{
+            margin: 20px;
+            background-color: skyblue;
+            border-radius: 2px;
+            text-align: center;
+            width: 50%;
+        }
+        #count{
+            color: navy;
+        }
+        
+        button{
+            width:100px;
+            display: center;
+            background-color: blue;
+            color: white;
+            border-color: none;
+            border-radius: 2px;
+        }
+
+        
+    </style>
+</head>
+
+<body>
+    
+    <div class="board">
+        <p id="count"> </p>
+
+    </div>
+    <div class="button_list">
+        <button id="start"> 시작 </button>
+        <button id="stop"> 마무리 </button>
+    </div>
+    
+
+    
+</body>
+
+
+<script>
+    var count = document.getElementById("count");
+    var start = document.getElementById("start");
+    var stop = document.getElementById("stop");
+
+    var counter = 0;
+    var timeId= null;
+
+    start.addEventListener("click",function(){
+        if(timeId==null){
+            timeId = setInterval(increase,1000);
+        }
+    });
+    stop.addEventListener("click",function(){
+        clearInterval(timeId);
+    });
+
+    function increase(){
+        counter++;
+        count.textContent = counter;
+    }
+</script>
+
+</html>
